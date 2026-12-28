@@ -54,3 +54,7 @@ place = lambda s,x,y,r,z: f'<g transform="translate({x} {y}) rotate({r}) scale({
 g += place(bud("blush"),262,135,6,1.15)+place(bud("pink",True),150,208,-24,.95)+place(bud("blush"),372,304,28,1.2)
 g += place(flower("white",31),385,515,24,1.12)+place(flower("blush",32),135,430,-22,1.2)+place(flower("pink",33),262,335,8,1.45)+place(flower("pink",34),225,610,-14,1.3)
 write("spray.svg", "0 20 520 880", g, list(PAL))
+# soft repeating backdrop; every flower stays inside the tile so it repeats cleanly
+f = "".join(place(flower(k,n),x,y,r,z) for k,n,x,y,r,z in [("blush",41,120,125,-15,1.05),("pink",42,430,110,20,.8),("pink",43,250,340,35,.95),("blush",44,510,345,-28,.95),("blush",45,110,555,12,.85),("pink",46,425,575,-10,1.1)])
+f += place(bud("blush"),285,175,24,.9)+place(bud("blush",True),45,340,-20,.8)+place(bud("blush"),270,560,-18,.8)
+write("field.svg", "0 0 620 700", f, list(PAL))
